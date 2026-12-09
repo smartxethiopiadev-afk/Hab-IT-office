@@ -1,0 +1,35 @@
+name: "01 - Init Android & Windows Folders"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  init_platforms:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Generate Android & Windows (Preserve lib & pubspec)
+        run: |
+          cp lib/main.dart /tmp/main.dart.bak || true
+          cp pubspec.yaml /tmp/pubspec.yaml.bak || true
+          flutter create . --platforms=android,windows --project-name virtual_office
+          [ -f /tmp/main.dart.bak ] && cp /tmp/main.dart.bak lib/main.dart
+          [ -f /tmp/pubspec.yaml.bak ] && cp /tmp/pubspec.yaml.bak pubspec.yaml
+
+      - name: Commit & Push Platforms
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add android windows
+          git diff --staged --quiet || git commit -m "chore: add android and windows platforms"
+          git push
