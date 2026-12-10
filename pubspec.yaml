@@ -1,4 +1,3 @@
-// Created with Virtual Office
 name: virtual_office
 description: "VS Code-style Virtual Office IDE for Mobile and Desktop."
 publish_to: 'none'
@@ -13,18 +12,12 @@ dependencies:
   cupertino_icons: ^1.0.8
   provider: ^6.1.2
   http: ^1.2.2
-
-  # Code Editor & Syntax Highlighting (Dark + Light Themes)
   flutter_code_editor: ^0.3.2
   highlight: ^0.7.0
   flutter_highlight: ^0.7.0
-
-  # Security & Storage
   flutter_secure_storage: ^9.2.2
   crypto: ^3.0.5
   encrypt: ^5.0.3
-
-  # File Upload (.txt / .json), Download & APK Installer
   file_picker: ^8.1.4
   path_provider: ^2.1.4
   open_filex: ^4.5.0
@@ -50,6 +43,3 @@ flutter_launcher_icons:
 
 flutter:
   uses-material-design: true
-  # assets/images/app_logo.png ካስገባህ በኋላ ከታች ያሉትን '#' አንሳቸው
-  # assets:
-  #   - assets/images/
