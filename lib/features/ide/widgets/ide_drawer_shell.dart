@@ -653,7 +653,7 @@ class _DrawerTopTabs extends StatelessWidget {
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(
-                      color: active ? VsCodeColors.textBright : Colors.transparent,
+                      color: active ? p.textBright : Colors.transparent,
                       width: 2,
                     ),
                   ),
@@ -697,6 +697,8 @@ class _DrawerTopTabs extends StatelessWidget {
     );
   }
 }
+
+
 
 class _TreeRowTile extends StatelessWidget {
   final IdePalette palette;
